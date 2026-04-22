@@ -1,0 +1,179 @@
+{
+  "nodes": [
+    {
+      "id": "START",
+      "parentId": null,
+      "type": "start",
+      "text": "Good evening. Let\u2019s reflect on your day."
+    },
+    {
+      "id": "A1_OPEN",
+      "parentId": "START",
+      "type": "question",
+      "text": "How would you describe today in one word?",
+      "options": [
+        "Productive",
+        "Mixed",
+        "Tough",
+        "Frustrating"
+      ]
+    },
+    {
+      "id": "A1_DECISION",
+      "parentId": "A1_OPEN",
+      "type": "decision",
+      "routes": {
+        "Productive": "A1_INTERNAL",
+        "Mixed": "A1_INTERNAL",
+        "Tough": "A1_EXTERNAL",
+        "Frustrating": "A1_EXTERNAL"
+      }
+    },
+    {
+      "id": "A1_INTERNAL",
+      "parentId": "A1_DECISION",
+      "type": "question",
+      "text": "When things went well, what made it happen?",
+      "options": [
+        "My effort",
+        "My planning",
+        "I adapted"
+      ],
+      "signal": "axis1_internal"
+    },
+    {
+      "id": "A1_EXTERNAL",
+      "parentId": "A1_DECISION",
+      "type": "question",
+      "text": "When things got difficult, what felt true?",
+      "options": [
+        "Bad luck",
+        "Others caused it",
+        "Out of my control"
+      ],
+      "signal": "axis1_external"
+    },
+    {
+      "id": "A1_REFLECT_INT",
+      "parentId": "A1_INTERNAL",
+      "type": "reflection",
+      "text": "You saw your role in what happened today. That\u2019s agency."
+    },
+    {
+      "id": "A1_REFLECT_EXT",
+      "parentId": "A1_EXTERNAL",
+      "type": "reflection",
+      "text": "Some things felt outside your control. Where did you still have a choice?"
+    },
+    {
+      "id": "BRIDGE_1",
+      "parentId": "A1_REFLECT_INT",
+      "type": "bridge",
+      "text": "Now let\u2019s shift from control to contribution."
+    },
+    {
+      "id": "BRIDGE_1B",
+      "parentId": "A1_REFLECT_EXT",
+      "type": "bridge",
+      "text": "Now let\u2019s shift from control to contribution."
+    },
+    {
+      "id": "A2_Q",
+      "parentId": "BRIDGE_1",
+      "type": "question",
+      "text": "Which best describes a moment today?",
+      "options": [
+        "Helped someone",
+        "Did my job",
+        "Expected recognition",
+        "Others didn\u2019t do enough"
+      ]
+    },
+    {
+      "id": "A2_DECISION",
+      "parentId": "A2_Q",
+      "type": "decision",
+      "routes": {
+        "Helped someone": "A2_CONTRIBUTION",
+        "Did my job": "A2_CONTRIBUTION",
+        "Expected recognition": "A2_ENTITLEMENT",
+        "Others didn\u2019t do enough": "A2_ENTITLEMENT"
+      }
+    },
+    {
+      "id": "A2_CONTRIBUTION",
+      "parentId": "A2_DECISION",
+      "type": "reflection",
+      "text": "You focused on contributing. That builds trust.",
+      "signal": "axis2_contribution"
+    },
+    {
+      "id": "A2_ENTITLEMENT",
+      "parentId": "A2_DECISION",
+      "type": "reflection",
+      "text": "You noticed what you expected. What changes if you focus on giving?",
+      "signal": "axis2_entitlement"
+    },
+    {
+      "id": "BRIDGE_2",
+      "parentId": "A2_CONTRIBUTION",
+      "type": "bridge",
+      "text": "Now let\u2019s widen the lens."
+    },
+    {
+      "id": "BRIDGE_2B",
+      "parentId": "A2_ENTITLEMENT",
+      "type": "bridge",
+      "text": "Now let\u2019s widen the lens."
+    },
+    {
+      "id": "A3_Q",
+      "parentId": "BRIDGE_2",
+      "type": "question",
+      "text": "When you think about today\u2019s biggest challenge, who comes to mind?",
+      "options": [
+        "Just me",
+        "My team",
+        "A colleague",
+        "Customer"
+      ]
+    },
+    {
+      "id": "A3_DECISION",
+      "parentId": "A3_Q",
+      "type": "decision",
+      "routes": {
+        "Just me": "A3_SELF",
+        "My team": "A3_OTHERS",
+        "A colleague": "A3_OTHERS",
+        "Customer": "A3_OTHERS"
+      }
+    },
+    {
+      "id": "A3_SELF",
+      "parentId": "A3_DECISION",
+      "type": "reflection",
+      "text": "Your focus stayed on yourself. What happens if you zoom out?",
+      "signal": "axis3_self"
+    },
+    {
+      "id": "A3_OTHERS",
+      "parentId": "A3_DECISION",
+      "type": "reflection",
+      "text": "You considered others. That expands impact.",
+      "signal": "axis3_others"
+    },
+    {
+      "id": "SUMMARY",
+      "parentId": "A3_SELF",
+      "type": "summary",
+      "text": "You reflected on control, contribution, and perspective. Awareness is progress."
+    },
+    {
+      "id": "END",
+      "parentId": "SUMMARY",
+      "type": "end",
+      "text": "See you tomorrow."
+    }
+  ]
+}
